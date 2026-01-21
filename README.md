@@ -1,59 +1,70 @@
-# MyApp
+# Angular Forms Exercise
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.1.
+This project demonstrates various techniques for handling forms in Angular, including Template-Driven Forms, Reactive Forms, Reusable Form Components, and Custom Validators.
 
-## Development server
+## Features
 
-To start a local development server, run:
+### 1. Template-Driven Form (TDF)
+- **Component**: `TareaTdfComponent`
+- **Location**: `src/app/tarea-tdf/`
+- **Description**: A simple form using the `FormsModule` approach.
+- **Validations**: Required field, minimum length (3 characters).
+- **Feedback**: Displays dynamic error messages based on valid/invalid state.
+
+### 2. Reactive Forms
+- **Component**: `TareaFormComponent`
+- **Location**: `src/app/tarea-form/`
+- **Description**: A more robust form using `ReactiveFormsModule` and `FormBuilder`.
+- **Validations**: 
+  - Required field, minimum length.
+  - **Custom Synchronous Validator**: Checks for forbidden words (e.g., "prohibido", "malo").
+  - **Custom Asynchronous Validator**: Simulates a backend check to prevent the title "titulo ocupado".
+- **Fields**: Title, Description, Completed (checkbox).
+
+### 3. Reusable Form Component
+- **Component**: `FormTareaComponent`
+- **Location**: `src/app/form-tarea/`
+- **Description**: A standalone component that encapsulates a form and emits valid data to its parent.
+- **Output**: Emits a `guardado` event when the form is valid and submitted.
+
+## Getting Started
+
+### Prerequisites
+- Node.js
+- Angular CLI
+
+### Installation
+
+1. Clone the repository (if not already local).
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Running the Application
+
+To start the development server:
 
 ```bash
-ng serve
+ng serve || npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
 
-## Code scaffolding
+### Build
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+To build the project:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The build artifacts will be stored in the `dist/` directory.
 
-## Running unit tests
+## File Structure
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/app/validators/`: Contains the custom validator functions.
+- `src/app/tarea-tdf/`: Template-driven form implementation.
+- `src/app/tarea-form/`: Reactive form implementation.
+- `src/app/form-tarea/`: Reusable component implementation.
+- `src/app/app.ts` & `src/app/app.html`: Root component integrating all examples.

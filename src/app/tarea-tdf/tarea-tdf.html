@@ -1,0 +1,23 @@
+<form #f="ngForm" (ngSubmit)="guardar()">
+  <div>
+    <label for="titulo">Título</label>
+    <input id="titulo" name="titulo" [(ngModel)]="tarea.titulo" required minlength="3" #titulo="ngModel">
+
+    <div *ngIf="f.submitted && titulo.invalid" class="error-messages">
+      <small *ngIf="titulo.errors?.['required']">El título es obligatorio.</small>
+      <small *ngIf="titulo.errors?.['minlength']">Debe tener al menos 3 caracteres.</small>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="f.invalid">Guardar</button>
+</form>
+
+<style>
+  .error-messages small {
+    display: block;
+    color: red;
+  }
+  input.ng-invalid.ng-touched {
+    border: 1px solid red;
+  }
+</style>

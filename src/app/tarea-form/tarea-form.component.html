@@ -1,0 +1,40 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+        <label for="titulo-rf">Título</label>
+        <input id="titulo-rf" formControlName="titulo">
+
+        <div *ngIf="form.controls['titulo'].touched && form.controls['titulo'].invalid" class="error-messages">
+            <small *ngIf="form.controls['titulo'].errors?.['required']">Título requerido.</small>
+            <small *ngIf="form.controls['titulo'].errors?.['minlength']">Mínimo 3 caracteres.</small>
+            <small *ngIf="form.controls['titulo'].errors?.['palabraProhibida']">Palabra prohibida: {{
+                form.controls['titulo'].errors?.['palabraProhibida'].palabra }}</small>
+            <small *ngIf="form.controls['titulo'].errors?.['tituloOcupado']">Este título ya está ocupado.</small>
+            <small *ngIf="form.controls['titulo'].pending">Verificando disponibilidad...</small>
+        </div>
+    </div>
+
+    <div>
+        <label for="descripcion-rf">Descripción</label>
+        <textarea id="descripcion-rf" formControlName="descripcion"></textarea>
+    </div>
+
+    <div>
+        <label>
+            <input type="checkbox" formControlName="completada"> Completada
+        </label>
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">Guardar</button>
+</form>
+
+<style>
+    .error-messages small {
+        display: block;
+        color: red;
+    }
+
+    input.ng-invalid.ng-touched,
+    textarea.ng-invalid.ng-touched {
+        border: 1px solid red;
+    }
+</style>
